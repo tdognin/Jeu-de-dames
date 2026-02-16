@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu de Dames - Joueur vs IA</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Jeu de Dames International</h1>
+            <p class="subtitle">Joueur vs Intelligence Artificielle</p>
+        </header>
+
+        <div class="game-container">
+            <div class="sidebar left-sidebar">
+                <div class="player-info player-human">
+                    <h2>👤 Joueur Humain</h2>
+                    <div class="piece-indicator white-piece"></div>
+                    <div class="score-container">
+                        <p>Pièces restantes: <span id="human-pieces">20</span></p>
+                        <p>Captures: <span id="human-captures">0</span></p>
+                    </div>
+                </div>
+
+                <div class="game-info">
+                    <h3>ℹ️ Informations</h3>
+                    <p id="game-status">Votre tour - Pions blancs</p>
+                    <div id="mandatory-capture" class="mandatory-capture hidden">
+                        ⚠️ Prise obligatoire !
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h3>📖 Aide</h3>
+                    <ul>
+                        <li>Cliquez sur un pion pour le sélectionner</li>
+                        <li>Cliquez sur une case verte pour déplacer</li>
+                        <li>Les prises sont obligatoires</li>
+                        <li>Les dames peuvent se déplacer en diagonale sur plusieurs cases</li>
+                        <li>Capturez toutes les pièces adverses pour gagner</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="board-wrapper">
+                <div id="board" class="board"></div>
+            </div>
+
+            <div class="sidebar right-sidebar">
+                <div class="player-info player-ai">
+                    <h2>🤖 Intelligence Artificielle</h2>
+                    <div class="piece-indicator black-piece"></div>
+                    <div class="score-container">
+                        <p>Pièces restantes: <span id="ai-pieces">20</span></p>
+                        <p>Captures: <span id="ai-captures">0</span></p>
+                    </div>
+                    <div id="ai-thinking" class="ai-thinking hidden">
+                        <div class="spinner"></div>
+                        <p>L'IA réfléchit...</p>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <h3>🎮 Contrôles</h3>
+                    <button id="new-game-btn" class="btn btn-primary">🔄 Nouvelle Partie</button>
+                    <button id="hint-btn" class="btn btn-secondary">💡 Indice</button>
+                </div>
+
+                <div class="game-history">
+                    <h3>📜 Historique</h3>
+                    <div id="move-history" class="move-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-over-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2 id="game-over-title">Partie Terminée</h2>
+                <p id="game-over-message"></p>
+                <div class="modal-stats">
+                    <p>Pièces capturées par vous: <span id="final-human-captures">0</span></p>
+                    <p>Pièces capturées par l'IA: <span id="final-ai-captures">0</span></p>
+                </div>
+                <button id="modal-new-game-btn" class="btn btn-primary">🔄 Nouvelle Partie</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
